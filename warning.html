@@ -32,6 +32,11 @@
 </details>
 <p class="warning-note">Each participant is held out once. Thresholds use training participants only. The false-alert budget is a validation target, not a guarantee on held-out people. Evaluation uses annotated segments; that eligibility is not available to a real device.</p>
 <a class="warning-link" href="data/gait-warning.json" download>↓ Download event benchmark</a>
+<details class="matched-benchmark" open><summary>Patch transformer vs Extra Trees</summary>
+<p>Both models are tested on the same held-out participants and use identical inner validation splits. This is a separate experiment from the table above, which uses a different threshold-validation split.</p>
+<div class="table-scroll"><table id="transformer-table"></table></div>
+<p id="transformer-status" class="warning-note" role="status">Loading matched benchmark…</p>
+<a class="warning-link" href="data/gait-transformer.json" download>↓ Download matched benchmark</a></details>
 </section>
 <section class="warning-section" aria-labelledby="case-title">
 <p class="eyebrow">02 / EXISTING DIAGNOSIS</p>

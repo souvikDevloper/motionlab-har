@@ -52,3 +52,17 @@ json("data/gait-warning.json").then(d=>{
 }).catch(()=>$("warning-metrics").textContent="Could not load the event benchmark. Reload to retry.");
 json("data/gait-case-control.json").then(drawCase)
   .catch(()=>$("case-metrics").textContent="Could not load the case-control benchmark. Reload to retry.");
+
+if ($("transformer-table")) {
+  json("data/gait-transformer.json").then(d=>{
+    const order=[["extra_trees","Extra Trees"],["transformer","Patch transformer"]];
+    tables("transformer-table",["Model","Events warned","False alerts / min","Median lead","Window AP"],
+      order.map(([id,name])=>{
+        const m=d.models[id];
+        return [name,m.warned_onsets+" / "+m.evaluable_onsets,digits(m.false_alerts_per_minute),
+          m.lead_median_seconds==null?"—":digits(m.lead_median_seconds)+" s",percent(m.window_average_precision)];
+      }));
+    $("transformer-status").textContent=d.transformer.parameters.toLocaleString()+" trainable transformer parameters · "
+      +d.participants+" participants · one fixed run configuration. Ranking better by window AP does not prove better alerting.";
+  }).catch(()=>$("transformer-status").textContent="Could not load the matched benchmark. Reload to retry.");
+}

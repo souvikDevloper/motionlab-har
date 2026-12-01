@@ -31,6 +31,17 @@ Activity inference runs locally via ONNX Runtime Web. The early-warning dashboar
 
 The positive window rate was **1.97%**. The dataset had 237 annotated events, 211 of which had an eligible pre-event window. Even the stronger model missed most events and produced 219 false alerts over 258.25 eligible minutes. This was an annotation-gated retrospective benchmark, not a ready-to-use device alert. [Result JSON](data/gait-warning.json)
 
+#### Does a transformer improve warning?
+
+I trained a **5,929-parameter time-series transformer** in PyTorch on CPU. It embeds 16 short patches from the previous two seconds of motion and uses one self-attention block. For a fair comparison, Extra Trees and the transformer share the same outer participant holdouts, three grouped inner validation folds and false-alert target. The inner folds differ from the first table, so Extra Trees has a different cutoff here.
+
+| Model | Evaluable events warned | False alerts / eligible minute | Median lead on hits | Window AP |
+| :--- | ---: | ---: | ---: | ---: |
+| **Extra Trees** | **46 / 211 (21.8%)** | **0.71** | 1.03 s | **9.98%** |
+| Patch transformer | 20 / 211 (9.5%) | 0.81 | 1.27 s | 4.98% |
+
+**Extra Trees is the stronger baseline in this run.** The transformer’s longer median lead applies only to the smaller set of events it detected. [Training code](research/train_transformer.py) · [Matched results](data/gait-transformer.json) · [Reproduction instructions](research/PROTOCOL.md#matched-split-transformer-experiment)
+
 ### 2. Known Parkinson’s cases vs controls
 
 [PhysioNet GaitPDB](https://physionet.org/content/gaitpdb/1.0.0/) provided **165 evaluable participants**: 93 diagnosed cases and 72 controls. Each fold held out a complete source-study protocol. Mean out-of-protocol AUROC was **0.745** for logistic regression and **0.743** for Extra Trees.

@@ -44,3 +44,18 @@ python -m http.server 8000
 ```
 
 Open http://localhost:8000/warning.html or use the Early warning research link on the activity monitor. Raw source files stay under ignored `.local/`. Do not commit derived per-person clinical records.
+
+## Matched-split transformer experiment
+
+Run `research/train_transformer.py` for a direct Daphnet comparison. This is a separate experiment from the original nested leave-one-person-out classical results: each outer fold holds out one person, and each model uses the **same three** grouped inner folds for threshold selection. Keep the architecture, epochs and decision budget fixed before evaluating the outer folds. Do not compare the original Extra Trees numbers against a new transformer as if their inner calibration splits were identical.
+
+The network receives only the previous 128 samples at 64 Hz, represented as three sensor magnitudes. It embeds 16 patches of eight samples with learned positions, uses one self-attention encoder block and mean pooling, and predicts the same 0.5–2 s future event. Normalization is fitted on training windows only. Training samples positives and negatives at a 1:5 ratio, so raw scores are not calibrated probabilities. The same target, windows, refractory period and evaluation metrics are used for Extra Trees. This tests the pipeline at one architecture/seed and one budget, not a general claim about all transformers or a clinical study.
+
+```sh
+# CPU environment used for the recorded experiment
+python -m pip install -r research/requirements.txt
+python -m pip install 'torch==2.8.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+python research/train_transformer.py .local/daphnet --archive .local/daphnet/daphnet.zip --out data/gait-transformer.json
+```
+
+In a compatible CUDA environment, the same script supports `--device cuda`; GPU/library changes can shift results. No particular GPU is required.
