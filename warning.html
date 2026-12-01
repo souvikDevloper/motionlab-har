@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f38">
+<title>MotionLab · Early Warning Research</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="warning.css">
+<script type="module" src="warning.js"></script>
+</head>
+<body class="warning-lab">
+<main>
+<header class="warning-top"><a href="./" class="warning-back">← MotionLab</a><span>RESEARCH ONLY</span></header>
+<section class="warning-hero" aria-labelledby="warning-title">
+<p class="eyebrow">MOTIONLAB / EARLY WARNING RESEARCH</p>
+<h1 id="warning-title">Can motion give us<br>an earlier signal?</h1>
+<p>Two public datasets. Two different questions. Neither result is a personal risk score.</p>
+</section>
+<section class="warning-section" aria-labelledby="event-title">
+<p class="eyebrow">01 / BEFORE A GAIT EVENT</p>
+<h2 id="event-title">Warning before gait freezing</h2>
+<p>We test whether motion in the last two seconds can flag an annotated freezing episode 0.5–2 seconds ahead. The UCI Daphnet participants already had Parkinson’s. This is not a test of warning before diagnosis.</p>
+<div class="warning-hrow">
+<label for="warning-model">Benchmark model <select id="warning-model"><option value="logistic">Logistic regression</option><option value="extra_trees">Extra Trees</option></select></label>
+<a class="warning-link" href="https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait">UCI dataset ↗</a>
+</div>
+<div class="warning-metrics" id="warning-metrics" aria-live="polite">Loading measured results…</div>
+<p id="warning-coverage" class="warning-note"></p>
+<details><summary>Per-participant held-out results</summary>
+<div class="table-scroll"><table id="warning-folds"></table></div>
+</details>
+<p class="warning-note">Each participant is held out once. Thresholds use training participants only. The false-alert budget is a validation target, not a guarantee on held-out people. Evaluation uses annotated segments; that eligibility is not available to a real device.</p>
+<a class="warning-link" href="data/gait-warning.json" download>↓ Download event benchmark</a>
+</section>
+<section class="warning-section" aria-labelledby="case-title">
+<p class="eyebrow">02 / EXISTING DIAGNOSIS</p>
+<h2 id="case-title">What can foot-force signals separate?</h2>
+<p>PhysioNet recorded people already diagnosed with Parkinson’s and controls. We train on two protocols and test on the third. These are insole measurements, not smartphone or watch inputs.</p>
+<div class="warning-metrics" id="case-metrics" aria-live="polite">Loading measured results…</div>
+<div class="table-scroll"><table id="case-folds"></table></div>
+<p id="case-exclusions" class="warning-note"></p>
+<details open><summary>How well did the model recognize the lower recorded stages?</summary>
+<p>The stage is recorded by the source study and never given to the model. This table audits case detection by stage; it does not predict a stage. This dataset contains no stage‑1 cases or prediagnosis recordings.</p>
+<div class="table-scroll"><table id="stage-audit"></table></div>
+<p class="warning-note">Counts, case sensitivity and descriptive 95% Wilson intervals use held-out predictions with a 0.5 cutoff. These intervals do not capture uncertainty across new clinics. Motor stage is not time since diagnosis.</p></details>
+<a class="warning-link" href="https://physionet.org/content/gaitpdb/1.0.0/">PhysioNet dataset ↗</a> · <a class="warning-link" href="data/gait-case-control.json" download>↓ Download case-control benchmark</a>
+</section>
+<section class="warning-section future" aria-labelledby="future-title">
+<p class="eyebrow">03 / BEFORE A DIAGNOSIS</p>
+<h2 id="future-title">The long-term objective</h2>
+<p>A future phone or watch study would learn a person’s usual walking patterns, ignore poor-quality segments, and test whether persistent changes precede a clinician-recorded outcome. It must measure false alerts per person-month and lead time on a separately validated cohort. Parkinson’s and Alzheimer’s need separate outcomes and validation. This prototype does not give disease warnings.</p>
+<a class="warning-link" href="research/PROTOCOL.md">Study plan and reproducibility ↗</a>
+</section>
+<footer>MOTIONLAB / PUBLIC DATA · RESEARCH BENCHMARKS</footer>
+</main>
+</body>
+</html>

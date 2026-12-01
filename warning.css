@@ -1,0 +1,29 @@
+body.warning-lab{display:block;min-height:100vh;background:#f3f5f3;color:#173239}
+.warning-lab main{margin:0 auto;padding:clamp(16px,4vw,50px);max-width:1090px;width:100%;box-sizing:border-box}
+.warning-top,.warning-hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.warning-top{margin-bottom:22px;font-size:.8rem;font-weight:750;letter-spacing:.08em}
+.warning-top span{background:#f9eacc;color:#614210;border:1px solid #ead59d;border-radius:50px;padding:6px 13px}
+.warning-back,.warning-link{color:#126248;font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}
+.warning-hero{background:#14373a;color:#fbfffd;border-radius:22px;padding:clamp(24px,5vw,63px);margin:0 0 20px;box-shadow:0 18px 42px #193b3a15}
+.warning-hero h1{font-size:clamp(2rem,6.5vw,4.5rem);line-height:1.04;letter-spacing:-.056em;margin:.28em 0}
+.warning-hero .eyebrow{color:#9adebf}
+.warning-hero p:last-child{color:#ddede4;margin-bottom:0}
+.warning-section{background:#fff;padding:clamp(17px,4vw,33px);border:1px solid #dce7e1;border-radius:17px;margin:0 0 16px}
+.warning-section .eyebrow{color:#197053}
+.warning-section h2{font-size:clamp(1.38rem,3.4vw,2rem);margin:.3rem 0 .7rem;letter-spacing:-.025em}
+.warning-section p{line-height:1.55;max-width:78ch}
+.warning-hrow label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.warning-hrow select{width:auto;color:#153637;background:#f6faf8;border:1px solid #d5e4da;border-radius:8px;padding:8px 12px}
+.warning-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:16px 0}
+.warning-stat{background:#eef7f2;border:1px solid #ddebe2;border-radius:12px;padding:14px;display:grid;gap:4px}
+.warning-stat span{color:#3f6154;font-size:.8rem}
+.warning-stat strong{color:#143b33;font-size:1.45rem}
+.warning-note{font-size:.88rem;color:#4c625b}
+.warning-lab details{margin:9px 0}
+.warning-lab table{width:100%;font-variant-numeric:tabular-nums}
+.warning-lab table th{white-space:normal;color:#22483c}
+.warning-lab table td{white-space:nowrap}
+.warning-lab a:focus-visible,.warning-lab select:focus-visible,.warning-lab summary:focus-visible{outline:3px solid #32866c;outline-offset:4px}
+.warning-section.future{border-left:4px solid #489978}
+.warning-entry{color:inherit;text-decoration:none;white-space:nowrap;align-self:center;padding:.7rem .75rem;font-weight:700}
+.warning-entry:hover{text-decoration:underline}

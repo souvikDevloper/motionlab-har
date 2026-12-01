@@ -1,0 +1,167 @@
+{
+  "task": "Retrospective known Parkinson\u2019s cases vs controls; insole force, not phone IMU",
+  "dataset": "PhysioNet Gait in Parkinson\u2019s Disease v1.0.0",
+  "doi": "10.13026/C24H3N",
+  "metadata_subjects": 166,
+  "evaluable_subjects": 165,
+  "known_parkinsons": 93,
+  "controls": 72,
+  "exclusions": {
+    "no first recording listed": 1
+  },
+  "available_case_stage_counts": {
+    "2.0": 55,
+    "2.5": 28,
+    "3.0": 10
+  },
+  "checksum_manifest_sha256": "44903ce52d5428ba218a9cdfd60d5646ab6674df4926233c756ae7c3c7cd50ec",
+  "fixed_recording_seconds": 20,
+  "models": {
+    "logistic": {
+      "macro_study_auroc": 0.7452034300310162,
+      "folds": [
+        {
+          "held_out_protocol": "Ga",
+          "subjects": 47,
+          "cases": 29,
+          "roc_auc": 0.7777777777777778,
+          "average_precision": 0.8614480463256484,
+          "balanced_accuracy": 0.6542145593869731,
+          "tn": 13,
+          "fp": 5,
+          "fn": 12,
+          "tp": 17
+        },
+        {
+          "held_out_protocol": "Ju",
+          "subjects": 54,
+          "cases": 29,
+          "roc_auc": 0.7248275862068966,
+          "average_precision": 0.7782409680126043,
+          "balanced_accuracy": 0.7248275862068966,
+          "tn": 19,
+          "fp": 6,
+          "fn": 9,
+          "tp": 20
+        },
+        {
+          "held_out_protocol": "Si",
+          "subjects": 64,
+          "cases": 35,
+          "roc_auc": 0.7330049261083744,
+          "average_precision": 0.7906744388341852,
+          "balanced_accuracy": 0.722167487684729,
+          "tn": 22,
+          "fp": 7,
+          "fn": 11,
+          "tp": 24
+        }
+      ],
+      "stage_audit": [
+        {
+          "hoehn_yahr": 2.0,
+          "cases": 55,
+          "predicted_positive": 35,
+          "sensitivity": 0.6363636363636364,
+          "wilson_ci": [
+            0.5042276149984162,
+            0.7506946846969247
+          ]
+        },
+        {
+          "hoehn_yahr": 2.5,
+          "cases": 28,
+          "predicted_positive": 19,
+          "sensitivity": 0.6785714285714286,
+          "wilson_ci": [
+            0.4933884318085813,
+            0.8206675307750475
+          ]
+        },
+        {
+          "hoehn_yahr": 3.0,
+          "cases": 10,
+          "predicted_positive": 7,
+          "sensitivity": 0.7,
+          "wilson_ci": [
+            0.3967781474611528,
+            0.8922087325936959
+          ]
+        }
+      ]
+    },
+    "extra_trees": {
+      "macro_study_auroc": 0.7430614851304508,
+      "folds": [
+        {
+          "held_out_protocol": "Ga",
+          "subjects": 47,
+          "cases": 29,
+          "roc_auc": 0.8371647509578544,
+          "average_precision": 0.9081806437376074,
+          "balanced_accuracy": 0.7270114942528736,
+          "tn": 15,
+          "fp": 3,
+          "fn": 11,
+          "tp": 18
+        },
+        {
+          "held_out_protocol": "Ju",
+          "subjects": 54,
+          "cases": 29,
+          "roc_auc": 0.7151724137931035,
+          "average_precision": 0.7541041486741984,
+          "balanced_accuracy": 0.7448275862068966,
+          "tn": 20,
+          "fp": 5,
+          "fn": 9,
+          "tp": 20
+        },
+        {
+          "held_out_protocol": "Si",
+          "subjects": 64,
+          "cases": 35,
+          "roc_auc": 0.6768472906403942,
+          "average_precision": 0.7514991615704969,
+          "balanced_accuracy": 0.6300492610837438,
+          "tn": 15,
+          "fp": 14,
+          "fn": 9,
+          "tp": 26
+        }
+      ],
+      "stage_audit": [
+        {
+          "hoehn_yahr": 2.0,
+          "cases": 55,
+          "predicted_positive": 37,
+          "sensitivity": 0.6727272727272727,
+          "wilson_ci": [
+            0.5410322355657905,
+            0.7818693440483081
+          ]
+        },
+        {
+          "hoehn_yahr": 2.5,
+          "cases": 28,
+          "predicted_positive": 20,
+          "sensitivity": 0.7142857142857143,
+          "wilson_ci": [
+            0.5294071156670481,
+            0.8474600394333065
+          ]
+        },
+        {
+          "hoehn_yahr": 3.0,
+          "cases": 10,
+          "predicted_positive": 7,
+          "sensitivity": 0.7,
+          "wilson_ci": [
+            0.3967781474611528,
+            0.8922087325936959
+          ]
+        }
+      ]
+    }
+  }
+}

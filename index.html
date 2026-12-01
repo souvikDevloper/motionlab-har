@@ -8,6 +8,7 @@
   <title>MotionLab · Activity recognition</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2380d8b4'/%3E%3Cpath d='M10 34c10-30 15 30 25 0s15 0 19-4' fill='none' stroke='%23142f38' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="warning.css">
   <script src="vendor/plotly.min.js" defer></script>
   <script type="module" src="app.js"></script>
 </head>
@@ -33,7 +34,7 @@
     <header class="hero"><p class="eyebrow">SENSOR INTELLIGENCE / EXPERIMENT WORKSPACE</p><h1>Every movement has a signature.</h1><p class="subtitle">Explore lightweight activity recognition, from raw sensor windows to real predictions.</p>
       <div class="pills"><span>● &nbsp; Six activities</span><span>Accelerometer + gyroscope</span><span>Participant-independent evaluation</span></div>
     </header>
-    <nav class="tabs" aria-label="Workspace"><button class="active" data-tab="monitor" aria-selected="true">Activity monitor</button><button data-tab="comparison" aria-selected="false">Model comparison</button><button data-tab="robustness" aria-selected="false">Robustness lab</button><button data-tab="notes" aria-selected="false">Experiment notes</button></nav>
+    <nav class="tabs" aria-label="Workspace"><button class="active" data-tab="monitor" aria-selected="true">Activity monitor</button><button data-tab="comparison" aria-selected="false">Model comparison</button><button data-tab="robustness" aria-selected="false">Robustness lab</button><button data-tab="notes" aria-selected="false">Experiment notes</button><a class="warning-entry" href="warning.html">Early warning research ↗</a></nav>
     <div id="status" class="notice" role="status" aria-live="polite">Loading real sensor examples and trained recognition models…</div>
     <section id="monitor" class="panel">
       <div id="replay-controls" class="replay-controls">

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" role="img" aria-labelledby="t d">
+<title id="t">MotionLab Early Warning Research</title><desc id="d">Wearable gait research with public data and participant-held-out evaluation.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0c282d"/><stop offset="1" stop-color="#113c38"/></linearGradient>
+<linearGradient id="trace"><stop stop-color="#335b50"/><stop offset=".4" stop-color="#6bba98"/><stop offset="1" stop-color="#b2f2c5"/></linearGradient>
+<pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#8cbba6" stroke-opacity=".16"/></pattern>
+</defs>
+<rect width="1000" height="290" rx="24" fill="url(#bg)"/>
+<rect x="640" y="27" width="330" height="236" rx="15" fill="#173936" stroke="#45665b"/>
+<rect x="655" y="73" width="300" height="166" rx="7" fill="url(#grid)"/>
+<path d="M660 165 C674 166 680 155 691 163 S709 175 721 161 S736 146 746 164 S765 186 777 162 S789 128 800 160 S818 204 830 162 S846 104 859 160 S870 189 883 160 S902 147 913 160 S931 174 951 161" stroke="url(#trace)" fill="none" stroke-width="4" stroke-linecap="round"/>
+<path d="M858 81V232" stroke="#ddbb84" stroke-width="1.5" opacity=".65" stroke-dasharray="4 6"/>
+<circle cx="858" cy="160" r="7" fill="#ddbb84" stroke="#0d2c2b" stroke-width="3"/>
+<g font-family="system-ui,sans-serif">
+<text x="676" y="57" fill="#b8d5c9" font-size="13" letter-spacing="2">ILLUSTRATIVE MOTION TRACE</text>
+<text x="46" y="53" fill="#a3e6c1" font-size="14" font-weight="700" letter-spacing="3">WEARABLE SIGNALS / RESEARCH WORKSPACE</text>
+<text x="43" y="131" fill="#f3fff7" font-size="68" font-weight="750" letter-spacing="-3">MotionLab</text>
+<text x="47" y="173" fill="#d2ece1" font-size="24" font-weight="600">Early Warning Research</text>
+<text x="47" y="206" fill="#bdcbc6" font-size="17">Public data. Held-out participants. Measured limits.</text>
+<rect x="46" y="228" width="155" height="29" rx="14.5" fill="#284b41"/>
+<text x="123.5" y="247" text-anchor="middle" fill="#bceace" font-size="12" font-weight="700" letter-spacing="1.1">RESEARCH ONLY</text>
+</g></svg>
