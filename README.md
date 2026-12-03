@@ -11,7 +11,7 @@
 <p>
   <a href="https://souvikdevloper.github.io/motionlab-har/warning.html"><img src="https://img.shields.io/badge/Live_Health_Tracker-NeuroGait_PWA-127a64?style=for-the-badge&logo=pwa&logoColor=white" alt="Live NeuroGait PWA" /></a>
   <a href="https://souvikdevloper.github.io/motionlab-har/"><img src="https://img.shields.io/badge/Live_Lab-6--Class_IMU_Monitor-0e7490?style=for-the-badge&logo=plotly&logoColor=white" alt="Live IMU Monitor" /></a>
-  <a href="NeuroGait_Early_Warning_Final_Presentation.pptx"><img src="https://img.shields.io/badge/Presentation-14--Slide_Animated_PPTX-d97706?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white" alt="Presentation Deck" /></a>
+  <a href="NeuroGait_Early_Warning_Final_Presentation.pptx"><img src="https://img.shields.io/badge/Presentation-22--Slide_Animated_PPTX-d97706?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white" alt="Presentation Deck" /></a>
 </p>
 
 <p>
@@ -258,7 +258,15 @@ motionlab-har/
 
 ---
 
+## 👥 Project Team & Academic Mentorship
+
+- **Team Members:** Souvik Ghosh · Soumen Maity · Saurav Singh · Rudra Narayan Chaudhuary · Ashish Kora
+- **Mentorship:** Under the guidance of **Prof. Soumen Mallik**
+- **Institution:** Department of Computer Science and Technology, **Indian Institute of Engineering Science and Technology (IIEST), Shibpur**
+
+---
+
 <div align="center">
-  <b>Developed by <a href="https://github.com/souvikDevloper">Souvik Ghosh</a></b><br/>
-  <sub>MotionLab · NeuroGait Early-Warning Wearable Intelligence</sub>
+  <b>MotionLab · NeuroGait Early-Warning Wearable Intelligence</b><br/>
+  <sub>Department of Computer Science &amp; Technology · IIEST Shibpur</sub>
 </div>
