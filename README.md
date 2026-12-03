@@ -260,7 +260,7 @@ motionlab-har/
 
 ## 👥 Project Team & Academic Mentorship
 
-- **Team Members:** Souvik Ghosh · Soumen Maity · Saurav Singh · Rudra Narayan Chaudhuary · Ashish Kora
+- **Team Members:** Souvik Ghosh · Soumen Maity · Saurav Singh · Rudra Narayan Chaudhuary · Ashish Kora · Arkojyoti Dey
 - **Mentorship:** Under the guidance of **Prof. Soumen Mallik**
 - **Institution:** Department of Computer Science and Technology, **Indian Institute of Engineering Science and Technology (IIEST), Shibpur**
 
