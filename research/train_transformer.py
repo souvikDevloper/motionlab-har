@@ -146,8 +146,7 @@ def main():
     models=evaluate(load_runs(opt.dataset),device)
     archive=None
     if opt.archive:
-        with opt.archive.open("rb") as f:
-            archive=hashlib.file_digest(f,"sha256").hexdigest()
+        archive=hashlib.sha256(opt.archive.read_bytes()).hexdigest()
     out={"dataset":"Daphnet Freezing of Gait (UCI)","archive_sha256":archive,
          "participants":10,"recordings":17,"device":opt.device,"torch":torch.__version__,
          "window_seconds":WINDOW/HZ,"minimum_lead_seconds":MIN_LEAD/HZ,"maximum_lead_seconds":HORIZON/HZ,

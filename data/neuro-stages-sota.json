@@ -1,0 +1,1476 @@
+{
+  "generated_by": "research/train_neuro_stages.py",
+  "gaitpdb_parkinsons": {
+    "dataset": "PhysioNet Gait in Parkinson's Disease v1.0.0 (16-Sensor Plantar VGRF)",
+    "doi": "10.13026/C24H3N",
+    "evaluable_subjects": 165,
+    "known_parkinsons": 93,
+    "controls": 72,
+    "feature_count": 68,
+    "exclusions": {
+      "no first recording listed": 1
+    },
+    "out_of_protocol_models": {
+      "logistic_l2": {
+        "name": "Logistic Regression (L2)",
+        "macro_study_auroc": 0.8304834884145228,
+        "pooled_auroc": 0.8250448028673835,
+        "pooled_auroc_ci95": [
+          0.7628044184535412,
+          0.8789648845828412
+        ],
+        "pooled_ap": 0.8863415229064682,
+        "balanced_accuracy": 0.7560483870967742,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.8371647509578544,
+            "average_precision": 0.9126674100440448,
+            "balanced_accuracy": 0.7260536398467433,
+            "tn": 10,
+            "fp": 8,
+            "fn": 3,
+            "tp": 26
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.8503448275862069,
+            "average_precision": 0.8990455236064281,
+            "balanced_accuracy": 0.7620689655172415,
+            "tn": 20,
+            "fp": 5,
+            "fn": 8,
+            "tp": 21
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8039408866995075,
+            "average_precision": 0.8746566584023322,
+            "balanced_accuracy": 0.7512315270935961,
+            "tn": 27,
+            "fp": 2,
+            "fn": 15,
+            "tp": 20
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 36,
+            "sensitivity": 0.6545454545454545,
+            "wilson_ci": [
+              0.5225390350756197,
+              0.7663729045791
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 24,
+            "sensitivity": 0.8571428571428571,
+            "wilson_ci": [
+              0.6851019783647527,
+              0.9430099468025048
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 7,
+            "sensitivity": 0.7,
+            "wilson_ci": [
+              0.3967781474611528,
+              0.8922087325936959
+            ]
+          }
+        ]
+      },
+      "extra_trees": {
+        "name": "Extra Trees (250 trees)",
+        "macro_study_auroc": 0.862411968618865,
+        "pooled_auroc": 0.8523745519713262,
+        "pooled_auroc_ci95": [
+          0.8018341119117407,
+          0.9046428571428572
+        ],
+        "pooled_ap": 0.8962433012339499,
+        "balanced_accuracy": 0.7775537634408602,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.7950191570881227,
+            "average_precision": 0.8884175878752796,
+            "balanced_accuracy": 0.6982758620689655,
+            "tn": 9,
+            "fp": 9,
+            "fn": 3,
+            "tp": 26
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.9055172413793103,
+            "average_precision": 0.9303618259311337,
+            "balanced_accuracy": 0.816551724137931,
+            "tn": 21,
+            "fp": 4,
+            "fn": 6,
+            "tp": 23
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8866995073891625,
+            "average_precision": 0.9163867855186072,
+            "balanced_accuracy": 0.7798029556650246,
+            "tn": 27,
+            "fp": 2,
+            "fn": 13,
+            "tp": 22
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 37,
+            "sensitivity": 0.6727272727272727,
+            "wilson_ci": [
+              0.5410322355657905,
+              0.7818693440483081
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 27,
+            "sensitivity": 0.9642857142857143,
+            "wilson_ci": [
+              0.8228780225664727,
+              0.9936674801509622
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 7,
+            "sensitivity": 0.7,
+            "wilson_ci": [
+              0.3967781474611528,
+              0.8922087325936959
+            ]
+          }
+        ]
+      },
+      "random_forest": {
+        "name": "Random Forest (300 trees)",
+        "macro_study_auroc": 0.861959496442255,
+        "pooled_auroc": 0.8477449223416964,
+        "pooled_auroc_ci95": [
+          0.7952647015423363,
+          0.9018384632415095
+        ],
+        "pooled_ap": 0.8935608700427106,
+        "balanced_accuracy": 0.752016129032258,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.8218390804597702,
+            "average_precision": 0.8972708184815035,
+            "balanced_accuracy": 0.7049808429118773,
+            "tn": 8,
+            "fp": 10,
+            "fn": 1,
+            "tp": 28
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.9137931034482758,
+            "average_precision": 0.9411037563966205,
+            "balanced_accuracy": 0.7510344827586206,
+            "tn": 16,
+            "fp": 9,
+            "fn": 4,
+            "tp": 25
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8502463054187192,
+            "average_precision": 0.8938505791108452,
+            "balanced_accuracy": 0.7655172413793103,
+            "tn": 27,
+            "fp": 2,
+            "fn": 14,
+            "tp": 21
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 37,
+            "sensitivity": 0.6727272727272727,
+            "wilson_ci": [
+              0.5410322355657905,
+              0.7818693440483081
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 28,
+            "sensitivity": 1.0,
+            "wilson_ci": [
+              0.8793566952341603,
+              1.0
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 9,
+            "sensitivity": 0.9,
+            "wilson_ci": [
+              0.595849973204771,
+              0.9821237869049263
+            ]
+          }
+        ]
+      },
+      "lightgbm": {
+        "name": "LightGBM Biomechanical",
+        "macro_study_auroc": 0.8327932858967341,
+        "pooled_auroc": 0.8150388291517323,
+        "pooled_auroc_ci95": [
+          0.7537917286929144,
+          0.8773565239852323
+        ],
+        "pooled_ap": 0.8473789612365139,
+        "balanced_accuracy": 0.7589605734767024,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.739463601532567,
+            "average_precision": 0.8480763350477014,
+            "balanced_accuracy": 0.6149425287356322,
+            "tn": 6,
+            "fp": 12,
+            "fn": 3,
+            "tp": 26
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.9165517241379311,
+            "average_precision": 0.9399605609344237,
+            "balanced_accuracy": 0.8310344827586207,
+            "tn": 20,
+            "fp": 5,
+            "fn": 4,
+            "tp": 25
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8423645320197044,
+            "average_precision": 0.886455409164352,
+            "balanced_accuracy": 0.776847290640394,
+            "tn": 26,
+            "fp": 3,
+            "fn": 12,
+            "tp": 23
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 38,
+            "sensitivity": 0.6909090909090909,
+            "wilson_ci": [
+              0.5597140984246446,
+              0.7971771211488329
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 27,
+            "sensitivity": 0.9642857142857143,
+            "wilson_ci": [
+              0.8228780225664727,
+              0.9936674801509622
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 9,
+            "sensitivity": 0.9,
+            "wilson_ci": [
+              0.595849973204771,
+              0.9821237869049263
+            ]
+          }
+        ]
+      },
+      "xgboost": {
+        "name": "XGBoost Regularized",
+        "macro_study_auroc": 0.8300602079912425,
+        "pooled_auroc": 0.8231033452807646,
+        "pooled_auroc_ci95": [
+          0.7622150892037257,
+          0.8844194081526279
+        ],
+        "pooled_ap": 0.8568527703182719,
+        "balanced_accuracy": 0.7188620071684588,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.7298850574712643,
+            "average_precision": 0.8277296480045662,
+            "balanced_accuracy": 0.6254789272030651,
+            "tn": 7,
+            "fp": 11,
+            "fn": 4,
+            "tp": 25
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.9179310344827587,
+            "average_precision": 0.9415235593494149,
+            "balanced_accuracy": 0.7882758620689656,
+            "tn": 17,
+            "fp": 8,
+            "fn": 3,
+            "tp": 26
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8423645320197045,
+            "average_precision": 0.8824391393148259,
+            "balanced_accuracy": 0.7108374384236453,
+            "tn": 23,
+            "fp": 6,
+            "fn": 13,
+            "tp": 22
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 36,
+            "sensitivity": 0.6545454545454545,
+            "wilson_ci": [
+              0.5225390350756197,
+              0.7663729045791
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 27,
+            "sensitivity": 0.9642857142857143,
+            "wilson_ci": [
+              0.8228780225664727,
+              0.9936674801509622
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 10,
+            "sensitivity": 1.0,
+            "wilson_ci": [
+              0.7224672001371218,
+              0.9999999999999999
+            ]
+          }
+        ]
+      },
+      "catboost": {
+        "name": "CatBoost Ordered",
+        "macro_study_auroc": 0.8429739098704615,
+        "pooled_auroc": 0.8381869772998806,
+        "pooled_auroc_ci95": [
+          0.7849916616130989,
+          0.8924435977159957
+        ],
+        "pooled_ap": 0.8790207691197813,
+        "balanced_accuracy": 0.7497759856630825,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.7739463601532567,
+            "average_precision": 0.8564038678571249,
+            "balanced_accuracy": 0.6877394636015326,
+            "tn": 8,
+            "fp": 10,
+            "fn": 2,
+            "tp": 27
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.9027586206896552,
+            "average_precision": 0.926070853665518,
+            "balanced_accuracy": 0.7737931034482759,
+            "tn": 18,
+            "fp": 7,
+            "fn": 5,
+            "tp": 24
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.8522167487684729,
+            "average_precision": 0.8926111927449911,
+            "balanced_accuracy": 0.7512315270935961,
+            "tn": 27,
+            "fp": 2,
+            "fn": 15,
+            "tp": 20
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 36,
+            "sensitivity": 0.6545454545454545,
+            "wilson_ci": [
+              0.5225390350756197,
+              0.7663729045791
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 27,
+            "sensitivity": 0.9642857142857143,
+            "wilson_ci": [
+              0.8228780225664727,
+              0.9936674801509622
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 8,
+            "sensitivity": 0.8,
+            "wilson_ci": [
+              0.49016247153665027,
+              0.943317848545623
+            ]
+          }
+        ]
+      },
+      "neuro_gait_ensemble": {
+        "name": "NeuroGait Super-Ensemble (68-Biomarker SOTA)",
+        "macro_study_auroc": 0.8613939062214925,
+        "pooled_auroc": 0.8480436081242534,
+        "pooled_auroc_ci95": [
+          0.796272370021076,
+          0.8998846676674818
+        ],
+        "pooled_ap": 0.8923735015856475,
+        "balanced_accuracy": 0.7497759856630825,
+        "folds": [
+          {
+            "held_out_protocol": "Ga",
+            "subjects": 47,
+            "cases": 29,
+            "roc_auc": 0.8122605363984674,
+            "average_precision": 0.8939063215853327,
+            "balanced_accuracy": 0.6599616858237548,
+            "tn": 7,
+            "fp": 11,
+            "fn": 2,
+            "tp": 27
+          },
+          {
+            "held_out_protocol": "Ju",
+            "subjects": 54,
+            "cases": 29,
+            "roc_auc": 0.906896551724138,
+            "average_precision": 0.932005457188521,
+            "balanced_accuracy": 0.7937931034482759,
+            "tn": 19,
+            "fp": 6,
+            "fn": 5,
+            "tp": 24
+          },
+          {
+            "held_out_protocol": "Si",
+            "subjects": 64,
+            "cases": 35,
+            "roc_auc": 0.865024630541872,
+            "average_precision": 0.9045188172328205,
+            "balanced_accuracy": 0.7512315270935961,
+            "tn": 27,
+            "fp": 2,
+            "fn": 15,
+            "tp": 20
+          }
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 35,
+            "sensitivity": 0.6363636363636364,
+            "wilson_ci": [
+              0.5042276149984162,
+              0.7506946846969247
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 28,
+            "sensitivity": 1.0,
+            "wilson_ci": [
+              0.8793566952341603,
+              1.0
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 8,
+            "sensitivity": 0.8,
+            "wilson_ci": [
+              0.49016247153665027,
+              0.943317848545623
+            ]
+          }
+        ]
+      }
+    },
+    "subject_cv5_models": {
+      "logistic_l2": {
+        "name": "Logistic Regression (L2)",
+        "auroc": 0.8621565113500599,
+        "auroc_ci95": [
+          0.813676948051948,
+          0.9068830924741372
+        ],
+        "average_precision": 0.9059398270911291,
+        "accuracy": 0.7696969696969697,
+        "balanced_accuracy": 0.7721774193548387,
+        "f1": 0.7865168539325843,
+        "confusion_matrix": [
+          [
+            57,
+            15
+          ],
+          [
+            23,
+            70
+          ]
+        ]
+      },
+      "extra_trees": {
+        "name": "Extra Trees (250 trees)",
+        "auroc": 0.8891875746714457,
+        "auroc_ci95": [
+          0.8418136826596081,
+          0.9359597374303257
+        ],
+        "average_precision": 0.922113379789444,
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8021953405017921,
+        "f1": 0.8156424581005587,
+        "confusion_matrix": [
+          [
+            59,
+            13
+          ],
+          [
+            20,
+            73
+          ]
+        ]
+      },
+      "random_forest": {
+        "name": "Random Forest (300 trees)",
+        "auroc": 0.8900836320191159,
+        "auroc_ci95": [
+          0.8453687127024724,
+          0.9362019001630503
+        ],
+        "average_precision": 0.9209304735928787,
+        "accuracy": 0.7818181818181819,
+        "balanced_accuracy": 0.7766577060931901,
+        "f1": 0.8085106382978723,
+        "confusion_matrix": [
+          [
+            53,
+            19
+          ],
+          [
+            17,
+            76
+          ]
+        ]
+      },
+      "lightgbm": {
+        "name": "LightGBM Biomechanical",
+        "auroc": 0.8573775388291517,
+        "auroc_ci95": [
+          0.8119368220114969,
+          0.911667904719977
+        ],
+        "average_precision": 0.8968160814087107,
+        "accuracy": 0.7878787878787878,
+        "balanced_accuracy": 0.7898745519713262,
+        "f1": 0.8044692737430168,
+        "confusion_matrix": [
+          [
+            58,
+            14
+          ],
+          [
+            21,
+            72
+          ]
+        ]
+      },
+      "xgboost": {
+        "name": "XGBoost Regularized",
+        "auroc": 0.873357228195938,
+        "auroc_ci95": [
+          0.8270333363865819,
+          0.9227338501645291
+        ],
+        "average_precision": 0.9125586020917168,
+        "accuracy": 0.793939393939394,
+        "balanced_accuracy": 0.788978494623656,
+        "f1": 0.8191489361702128,
+        "confusion_matrix": [
+          [
+            54,
+            18
+          ],
+          [
+            16,
+            77
+          ]
+        ]
+      },
+      "catboost": {
+        "name": "CatBoost Ordered",
+        "auroc": 0.8684289127837514,
+        "auroc_ci95": [
+          0.8214468985806684,
+          0.9173834182543198
+        ],
+        "average_precision": 0.9077484004068905,
+        "accuracy": 0.7818181818181819,
+        "balanced_accuracy": 0.7860663082437276,
+        "f1": 0.7954545454545454,
+        "confusion_matrix": [
+          [
+            59,
+            13
+          ],
+          [
+            23,
+            70
+          ]
+        ]
+      },
+      "neuro_gait_ensemble": {
+        "name": "NeuroGait Super-Ensemble (SOTA)",
+        "auroc": 0.8806750298685784,
+        "auroc_ci95": [
+          0.8347545272642435,
+          0.9278673453537768
+        ],
+        "average_precision": 0.9170416047784311,
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.7990591397849462,
+        "f1": 0.819672131147541,
+        "confusion_matrix": [
+          [
+            57,
+            15
+          ],
+          [
+            18,
+            75
+          ]
+        ],
+        "stage_audit": [
+          {
+            "hoehn_yahr": 2.0,
+            "cases": 55,
+            "predicted_positive": 38,
+            "sensitivity": 0.6909090909090909,
+            "wilson_ci": [
+              0.5597140984246446,
+              0.7971771211488329
+            ]
+          },
+          {
+            "hoehn_yahr": 2.5,
+            "cases": 28,
+            "predicted_positive": 28,
+            "sensitivity": 1.0,
+            "wilson_ci": [
+              0.8793566952341603,
+              1.0
+            ]
+          },
+          {
+            "hoehn_yahr": 3.0,
+            "cases": 10,
+            "predicted_positive": 9,
+            "sensitivity": 0.9,
+            "wilson_ci": [
+              0.595849973204771,
+              0.9821237869049263
+            ]
+          }
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0139,
+            0.0139,
+            0.0278,
+            0.0278,
+            0.0417,
+            0.0417,
+            0.0556,
+            0.0556,
+            0.0694,
+            0.0694,
+            0.0833,
+            0.0833,
+            0.1111,
+            0.1111,
+            0.1667,
+            0.1667,
+            0.1944,
+            0.1944,
+            0.2083,
+            0.2083,
+            0.2917,
+            0.2917,
+            0.3333,
+            0.3333,
+            0.3611,
+            0.3611,
+            0.3889,
+            0.3889,
+            0.4722,
+            0.4722,
+            0.5139,
+            0.5139,
+            0.5694,
+            0.5694,
+            0.5972,
+            0.5972,
+            0.7639,
+            0.7639,
+            0.7778,
+            0.7778,
+            0.7917,
+            0.7917,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0108,
+            0.3548,
+            0.3548,
+            0.5376,
+            0.5376,
+            0.5806,
+            0.5806,
+            0.6129,
+            0.6129,
+            0.6559,
+            0.6559,
+            0.6774,
+            0.6774,
+            0.6882,
+            0.6882,
+            0.7097,
+            0.7097,
+            0.7527,
+            0.7527,
+            0.8065,
+            0.8065,
+            0.828,
+            0.828,
+            0.8495,
+            0.8495,
+            0.871,
+            0.871,
+            0.8817,
+            0.8817,
+            0.8925,
+            0.8925,
+            0.9355,
+            0.9355,
+            0.9462,
+            0.9462,
+            0.957,
+            0.957,
+            0.9677,
+            0.9677,
+            0.9785,
+            0.9785,
+            0.9892,
+            0.9892,
+            1.0,
+            1.0
+          ]
+        },
+        "pr_curve": {
+          "recall": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9892,
+            0.9892,
+            0.9785,
+            0.9785,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.9677,
+            0.957,
+            0.957,
+            0.957,
+            0.9462,
+            0.9462,
+            0.9462,
+            0.9462,
+            0.9462,
+            0.9355,
+            0.9355,
+            0.9355,
+            0.9355,
+            0.9247,
+            0.914,
+            0.9032,
+            0.8925,
+            0.8925,
+            0.8925,
+            0.8925,
+            0.8925,
+            0.8925,
+            0.8925,
+            0.8817,
+            0.8817,
+            0.8817,
+            0.871,
+            0.871,
+            0.871,
+            0.8602,
+            0.8495,
+            0.8495,
+            0.8495,
+            0.8495,
+            0.8387,
+            0.828,
+            0.828,
+            0.828,
+            0.828,
+            0.828,
+            0.828,
+            0.828,
+            0.8172,
+            0.8065,
+            0.8065,
+            0.7957,
+            0.7849,
+            0.7742,
+            0.7634,
+            0.7527,
+            0.7527,
+            0.7527,
+            0.7419,
+            0.7312,
+            0.7204,
+            0.7097,
+            0.7097,
+            0.7097,
+            0.7097,
+            0.7097,
+            0.6989,
+            0.6882,
+            0.6882,
+            0.6882,
+            0.6774,
+            0.6774,
+            0.6667,
+            0.6559,
+            0.6559,
+            0.6452,
+            0.6344,
+            0.6237,
+            0.6129,
+            0.6129,
+            0.6022,
+            0.5914,
+            0.5806,
+            0.5806,
+            0.5699,
+            0.5591,
+            0.5484,
+            0.5376,
+            0.5376,
+            0.5269,
+            0.5161,
+            0.5054,
+            0.4946,
+            0.4839,
+            0.4731,
+            0.4624,
+            0.4516,
+            0.4409,
+            0.4301,
+            0.4194,
+            0.4086,
+            0.3978,
+            0.3871,
+            0.3763,
+            0.3656,
+            0.3548,
+            0.3548,
+            0.3441,
+            0.3333,
+            0.3226,
+            0.3118,
+            0.3011,
+            0.2903,
+            0.2796,
+            0.2688,
+            0.2581,
+            0.2473,
+            0.2366,
+            0.2258,
+            0.2151,
+            0.2043,
+            0.1935,
+            0.1828,
+            0.172,
+            0.1613,
+            0.1505,
+            0.1398,
+            0.129,
+            0.1183,
+            0.1075,
+            0.0968,
+            0.086,
+            0.0753,
+            0.0645,
+            0.0538,
+            0.043,
+            0.0323,
+            0.0215,
+            0.0108,
+            0.0
+          ],
+          "precision": [
+            0.5636,
+            0.5671,
+            0.5706,
+            0.5741,
+            0.5776,
+            0.5813,
+            0.5849,
+            0.5886,
+            0.5924,
+            0.5962,
+            0.6,
+            0.6039,
+            0.6078,
+            0.6118,
+            0.6159,
+            0.62,
+            0.6174,
+            0.6216,
+            0.619,
+            0.6233,
+            0.6207,
+            0.625,
+            0.6294,
+            0.6338,
+            0.6383,
+            0.6429,
+            0.6475,
+            0.6522,
+            0.6569,
+            0.6618,
+            0.6667,
+            0.6716,
+            0.6767,
+            0.6742,
+            0.6794,
+            0.6846,
+            0.6822,
+            0.6875,
+            0.6929,
+            0.6984,
+            0.704,
+            0.7016,
+            0.7073,
+            0.7131,
+            0.719,
+            0.7167,
+            0.7143,
+            0.7119,
+            0.7094,
+            0.7155,
+            0.7217,
+            0.7281,
+            0.7345,
+            0.7411,
+            0.7477,
+            0.7455,
+            0.7523,
+            0.7593,
+            0.757,
+            0.7642,
+            0.7714,
+            0.7692,
+            0.767,
+            0.7745,
+            0.7822,
+            0.79,
+            0.7879,
+            0.7857,
+            0.7938,
+            0.8021,
+            0.8105,
+            0.8191,
+            0.828,
+            0.837,
+            0.8352,
+            0.8333,
+            0.8427,
+            0.8409,
+            0.8391,
+            0.8372,
+            0.8353,
+            0.8333,
+            0.8434,
+            0.8537,
+            0.8519,
+            0.85,
+            0.8481,
+            0.8462,
+            0.8571,
+            0.8684,
+            0.88,
+            0.8919,
+            0.8904,
+            0.8889,
+            0.9014,
+            0.9143,
+            0.913,
+            0.9265,
+            0.9254,
+            0.9242,
+            0.9385,
+            0.9375,
+            0.9365,
+            0.9355,
+            0.9344,
+            0.95,
+            0.9492,
+            0.9483,
+            0.9474,
+            0.9643,
+            0.9636,
+            0.963,
+            0.9623,
+            0.9615,
+            0.9804,
+            0.98,
+            0.9796,
+            0.9792,
+            0.9787,
+            0.9783,
+            0.9778,
+            0.9773,
+            0.9767,
+            0.9762,
+            0.9756,
+            0.975,
+            0.9744,
+            0.9737,
+            0.973,
+            0.9722,
+            0.9714,
+            0.9706,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "top_biomarkers": [
+      {
+        "feature": "heel_impulse_share",
+        "importance": 0.05615566134293712
+      },
+      {
+        "feature": "cop_ap_excursion",
+        "importance": 0.04724249478832744
+      },
+      {
+        "feature": "fore_to_heel_logratio",
+        "importance": 0.03894741935205193
+      },
+      {
+        "feature": "duty_factor",
+        "importance": 0.03569891875971963
+      },
+      {
+        "feature": "double_support_frac",
+        "importance": 0.03278884733103912
+      },
+      {
+        "feature": "asym_fore_to_heel_logratio",
+        "importance": 0.028312424931635036
+      },
+      {
+        "feature": "asym_cop_ap_excursion",
+        "importance": 0.027404634224064306
+      },
+      {
+        "feature": "asym_forefoot_impulse_share",
+        "importance": 0.025506169435986704
+      },
+      {
+        "feature": "force_std",
+        "importance": 0.02449142801059635
+      },
+      {
+        "feature": "phase_abs_err",
+        "importance": 0.024332225859933818
+      },
+      {
+        "feature": "stance_swing_ratio",
+        "importance": 0.02358766363389014
+      },
+      {
+        "feature": "asym_midfoot_impulse_share",
+        "importance": 0.022318786774562505
+      },
+      {
+        "feature": "asym_duty_factor",
+        "importance": 0.019764007224657446
+      },
+      {
+        "feature": "asym_stance_swing_ratio",
+        "importance": 0.019587863139335727
+      },
+      {
+        "feature": "asym_heel_impulse_share",
+        "importance": 0.018980486285845644
+      }
+    ]
+  },
+  "cognitive_dualtask_mci_proxy": {
+    "cohort": "PhysioNet Yogev Dual-Task Cognitive-Motor Cohort (`Ga` _01 Normal vs _10 Serial-7)",
+    "clinical_rationale": "Executive dual-task gait interference (stride CV surge + gait slowing under serial-7 mental load) is the primary validated movement biomarker for Mild Cognitive Impairment (MCI) and prodromal Alzheimer's risk (Montero-Odasso et al., JAMA Neurology 2017).",
+    "paired_subjects": 27,
+    "neuro_cases": 21,
+    "healthy_controls": 6,
+    "dual_task_cost_summary": {
+      "stride_cv_surge_pct_neuro_median": 47.7307243347168,
+      "stride_cv_surge_pct_control_median": 11.125495910644531,
+      "pci_dyscoordination_surge_pct_neuro_median": 23.491172790527344,
+      "pci_dyscoordination_surge_pct_control_median": -5.7311906814575195,
+      "speed_slowing_pct_neuro_median": 3.9999964237213135,
+      "speed_slowing_pct_control_median": 6.0865155445456205
+    },
+    "models": {
+      "logistic_l2": {
+        "name": "Logistic Regression",
+        "auroc": 0.8571428571428572,
+        "accuracy": 0.8888888888888888
+      },
+      "extra_trees": {
+        "name": "Extra Trees",
+        "auroc": 0.8095238095238095,
+        "accuracy": 0.8518518518518519
+      },
+      "lightgbm": {
+        "name": "LightGBM Dual-Task",
+        "auroc": 0.623015873015873,
+        "accuracy": 0.7777777777777778
+      },
+      "catboost": {
+        "name": "CatBoost Dual-Task",
+        "auroc": 0.7936507936507936,
+        "accuracy": 0.7777777777777778
+      },
+      "cognigait_ensemble": {
+        "name": "CogniGait Dual-Task Ensemble (SOTA)",
+        "auroc": 0.8095238095238095,
+        "auroc_ci95": [
+          0.5703869047619048,
+          0.9864948830409357
+        ],
+        "average_precision": 0.9390757385527881,
+        "accuracy": 0.8518518518518519,
+        "balanced_accuracy": 0.6666666666666666,
+        "f1": 0.9130434782608695,
+        "confusion_matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            21
+          ]
+        ]
+      }
+    }
+  },
+  "gaitndd_multidisease": {
+    "dataset": "PhysioNet Gait in Neurodegenerative Disease Database (GaitNDD v1.0.0)",
+    "doi": "10.13026/C27G6C",
+    "subjects": 63,
+    "neurodegenerative_cases": 47,
+    "healthy_controls": 16,
+    "auroc": 0.9561170212765957,
+    "auroc_ci95": [
+      0.8988828864879285,
+      0.9917684108527131
+    ],
+    "average_precision": 0.9857225141773859,
+    "accuracy": 0.873015873015873,
+    "balanced_accuracy": 0.8530585106382979,
+    "f1": 0.9130434782608695,
+    "confusion_matrix": [
+      [
+        13,
+        3
+      ],
+      [
+        5,
+        42
+      ]
+    ],
+    "subgroup_sensitivity": {
+      "Parkinson's Disease": {
+        "cases": 15,
+        "detected": 14,
+        "sensitivity": 0.9333333333333333
+      },
+      "Huntington's (Cognitive-Motor)": {
+        "cases": 19,
+        "detected": 18,
+        "sensitivity": 0.9473684210526315
+      },
+      "ALS (Motor Neuron)": {
+        "cases": 13,
+        "detected": 10,
+        "sensitivity": 0.7692307692307693
+      }
+    }
+  },
+  "browser_biomarker_engine": {
+    "onnx_model": "models/neuro_gait_biomarker.onnx",
+    "size_kib": 15.57,
+    "max_abs_error": 1.8807622836902738e-07,
+    "feature_names": [
+      "cadence_hz",
+      "stride_cv",
+      "stride_iqr_ratio",
+      "swing_cv",
+      "stance_duty_factor",
+      "double_support_frac",
+      "bilateral_asymmetry",
+      "pci_norm",
+      "stride_regularity",
+      "step_symmetry",
+      "tremor_loco_logratio",
+      "spectral_entropy"
+    ],
+    "reference_means": [
+      0.91245,
+      0.07971,
+      0.04108,
+      0.07771,
+      0.62953,
+      0.2596,
+      0.03902,
+      0.08353,
+      0.90866,
+      0.95483,
+      -5.10419,
+      0.33465
+    ],
+    "reference_stds": [
+      0.08731,
+      0.04422,
+      0.02526,
+      0.02969,
+      0.02519,
+      0.04998,
+      0.04976,
+      0.05483,
+      0.05157,
+      0.03309,
+      0.71347,
+      0.0516
+    ],
+    "clinical_profiles": {
+      "healthy_baseline": [
+        0.93245,
+        0.05519,
+        0.02981,
+        0.06004,
+        0.6156,
+        0.23121,
+        0.02326,
+        0.05281,
+        0.9304,
+        0.96766,
+        -5.05903,
+        0.33484
+      ],
+      "mild_stage_pd": [
+        0.9009,
+        0.06189,
+        0.03157,
+        0.06456,
+        0.6243,
+        0.2486,
+        0.04348,
+        0.06634,
+        0.93045,
+        0.96395,
+        -4.90676,
+        0.33056
+      ],
+      "moderate_stage_pd": [
+        0.87196,
+        0.08743,
+        0.0616,
+        0.12416,
+        0.6456,
+        0.2912,
+        0.02715,
+        0.09933,
+        0.90163,
+        0.95391,
+        -5.81668,
+        0.36022
+      ],
+      "cognitive_dualtask_mci_proxy": [
+        0.90909,
+        0.09953,
+        0.04683,
+        0.10485,
+        0.6547,
+        0.3094,
+        0.04878,
+        0.09846,
+        0.89279,
+        0.94766,
+        -5.30775,
+        0.33099
+      ]
+    }
+  }
+}

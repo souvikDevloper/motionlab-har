@@ -2,7 +2,8 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const labels = ["Walking", "Upstairs", "Downstairs", "Sitting", "Standing", "Lying down"];
 const conditionNames = {clean:"Clean", "noise_0.1":"Gaussian · 0.1σ", "noise_0.3":"Gaussian · 0.3σ", "noise_0.5":"Gaussian · 0.5σ", rotation_15:"Orientation · ±15°", rotation_30:"Orientation · ±30°", missing_10:"Missing block · 10%"};
-const modelColors = {cnn:"#457bd3", lstm:"#c58a45", cnn_lstm:"#9381bd", cnn_lstm_aug:"#16896d"};
+const modelColors = {cnn:"#457bd3", lstm:"#c58a45", cnn_lstm:"#9381bd", cnn_lstm_aug:"#16896d", se_resbigru:"#e0592a"};
+const fixed = (value, places) => value==null ? "—" : value.toFixed(places);
 const axesColors = ["#16896d", "#457bd3", "#a47ac9"];
 const plotConfig = {responsive:true, displayModeBar:false};
 const state = {samples:[], report:null, metadata:null, source:"replay", tab:"monitor", upload:null, revision:0, cycle:null};
@@ -132,7 +133,7 @@ function drawScores(scores) {
 function buildTables() {
   const entries=Object.entries(state.report.models);
   $("#comparison-table").innerHTML="<thead><tr><th>Model</th><th>Accuracy</th><th>Macro precision</th><th>Macro recall</th><th>Macro F1</th><th>Size · KiB</th><th>Median · ms</th><th>p95 · ms</th><th>Parameters</th></tr></thead><tbody>"+
-    entries.map(([,m])=>`<tr><td>${escapeHTML(m.name)}</td><td>${pct(m.accuracy)}</td><td>${pct(m.precision_macro)}</td><td>${pct(m.recall_macro)}</td><td>${pct(m.f1_macro)}</td><td>${m.size_kib.toFixed(1)}</td><td>${m.latency_ms_median.toFixed(3)}</td><td>${m.latency_ms_p95.toFixed(3)}</td><td>${m.parameters?.toLocaleString()??"—"}</td></tr>`).join("")+"</tbody>";
+    entries.map(([,m])=>`<tr><td>${escapeHTML(m.name)}</td><td>${pct(m.accuracy)}</td><td>${pct(m.precision_macro)}</td><td>${pct(m.recall_macro)}</td><td>${pct(m.f1_macro)}</td><td>${fixed(m.size_kib,1)}</td><td>${fixed(m.latency_ms_median,3)}</td><td>${fixed(m.latency_ms_p95,3)}</td><td>${m.parameters?.toLocaleString()??"—"}</td></tr>`).join("")+"</tbody>";
   $("#confusion-model").innerHTML=entries.map(([key,m])=>`<option value="${key}">${escapeHTML(m.name)}</option>`).join("");
   $("#confusion-model").value="cnn_lstm";
   const split=state.report.split;
@@ -143,7 +144,7 @@ function buildTables() {
 function drawComparison() {
   const entries=Object.entries(state.report.models),traces=[];
   for(const type of ["561 engineered features","sensor windows"]) {
-    const models=entries.filter(([,m])=>m.input_type===type);
+    const models=entries.filter(([,m])=>m.input_type===type&&m.size_kib!=null);
     traces.push({x:models.map(([,m])=>m.size_kib),y:models.map(([,m])=>m.f1_macro),text:models.map(([,m])=>m.name),
       name:type,mode:"markers",type:"scatter",marker:{size:13,color:type==="sensor windows"?"#16896d":"#457bd3",line:{color:"white",width:1.5}},
       hovertemplate:"%{text}<br>%{x:.1f} KiB · %{y:.2%} macro F1<extra></extra>"});

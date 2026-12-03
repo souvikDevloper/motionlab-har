@@ -2,62 +2,155 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142f38">
-<title>MotionLab · Early Warning Research</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e242c">
+<meta name="description" content="NeuroGait: on-device gait tracking that watches for persistent movement changes from your own baseline and suggests a clinical check-up. Research prototype.">
+<title>NeuroGait · Early-warning gait tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="docs/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="docs/icon-192.svg">
 <link rel="stylesheet" href="warning.css">
+<script src="vendor/plotly.min.js" defer></script>
 <script type="module" src="warning.js"></script>
 </head>
-<body class="warning-lab">
+<body class="ng">
+<header class="ng-top">
+  <a class="ng-brand" href="./"><img src="docs/icon-192.svg" alt="" width="30" height="30"> NeuroGait</a>
+  <nav class="ng-nav" aria-label="Sections">
+    <a href="#check">Gait check</a><a href="#tracker">My trend</a><a href="#dualtask">Dual-task</a><a href="#evidence">Evidence</a>
+  </nav>
+  <button id="install" class="ng-btn ghost" hidden>Install app</button>
+</header>
+
 <main>
-<header class="warning-top"><a href="./" class="warning-back">← MotionLab</a><span>RESEARCH ONLY</span></header>
-<section class="warning-hero" aria-labelledby="warning-title">
-<p class="eyebrow">MOTIONLAB / EARLY WARNING RESEARCH</p>
-<h1 id="warning-title">Can motion give us<br>an earlier signal?</h1>
-<p>Two public datasets. Two different questions. Neither result is a personal risk score.</p>
+<section class="ng-hero">
+  <div class="ng-hero-text">
+    <p class="ng-eyebrow">WEARABLE GAIT · EARLY WARNING RESEARCH</p>
+    <h1>Notice movement change <span>before it becomes obvious.</span></h1>
+    <p>NeuroGait records short walks with your phone or watch sensors, learns your personal walking baseline, and flags <b>persistent</b> drift in rhythm, variability and symmetry — the gait signals linked to Parkinson's and to cognitive-motor decline. When a change lasts, it suggests a doctor check-up.</p>
+    <div class="ng-chips"><span>Runs on-device</span><span>No data leaves your browser</span><span>5 trained models · ONNX</span></div>
+  </div>
+  <img class="ng-hero-img" src="docs/assets/neurogait_hero.jpg" alt="Walking figure with gait waveforms linked to brain and wearables">
 </section>
-<section class="warning-section" aria-labelledby="event-title">
-<p class="eyebrow">01 / BEFORE A GAIT EVENT</p>
-<h2 id="event-title">Warning before gait freezing</h2>
-<p>We test whether motion in the last two seconds can flag an annotated freezing episode 0.5–2 seconds ahead. The UCI Daphnet participants already had Parkinson’s. This is not a test of warning before diagnosis.</p>
-<div class="warning-hrow">
-<label for="warning-model">Benchmark model <select id="warning-model"><option value="logistic">Logistic regression</option><option value="extra_trees">Extra Trees</option></select></label>
-<a class="warning-link" href="https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait">UCI dataset ↗</a>
-</div>
-<div class="warning-metrics" id="warning-metrics" aria-live="polite">Loading measured results…</div>
-<p id="warning-coverage" class="warning-note"></p>
-<details><summary>Per-participant held-out results</summary>
-<div class="table-scroll"><table id="warning-folds"></table></div>
-</details>
-<p class="warning-note">Each participant is held out once. Thresholds use training participants only. The false-alert budget is a validation target, not a guarantee on held-out people. Evaluation uses annotated segments; that eligibility is not available to a real device.</p>
-<a class="warning-link" href="data/gait-warning.json" download>↓ Download event benchmark</a>
-<details class="matched-benchmark" open><summary>Patch transformer vs Extra Trees</summary>
-<p>Both models are tested on the same held-out participants and use identical inner validation splits. This is a separate experiment from the table above, which uses a different threshold-validation split.</p>
-<div class="table-scroll"><table id="transformer-table"></table></div>
-<p id="transformer-status" class="warning-note" role="status">Loading matched benchmark…</p>
-<a class="warning-link" href="data/gait-transformer.json" download>↓ Download matched benchmark</a></details>
+
+<div class="ng-disclaimer" role="note"><b>Research prototype, not a medical device.</b> It does not diagnose Parkinson's or Alzheimer's. Models were trained on small public cohorts of people already diagnosed. Phone-sensor scores are not clinically validated. If you are worried about symptoms, see a doctor.</div>
+
+<section id="check" class="ng-card">
+  <p class="ng-eyebrow">STEP 1 · RECORD A WALK</p>
+  <h2>Gait check</h2>
+  <p class="ng-muted">Hold the phone against your body (front pocket or waist) or wear the watch, then walk normally in a straight line for 30 seconds.</p>
+  <div class="ng-source">
+    <button class="ng-btn" id="record">● Record 30 s walk (phone sensors)</button>
+    <button class="ng-btn ghost" id="sample-walk">▶ Replay real phone walk (UCI IMU)</button>
+    <label class="ng-btn ghost">⇪ Upload IMU CSV<input id="csv" type="file" accept=".csv,text/csv" hidden></label>
+    <label class="ng-select">Cohort profile
+      <select id="profile">
+        <option value="">Choose a cohort profile…</option>
+        <option value="healthy_baseline">Healthy control (cohort median)</option>
+        <option value="mild_stage_pd">Parkinson's · Hoehn &amp; Yahr 2 (mild)</option>
+        <option value="moderate_stage_pd">Parkinson's · Hoehn &amp; Yahr 3 (moderate)</option>
+        <option value="cognitive_dualtask_mci_proxy">Walking while doing serial-7 subtraction</option>
+      </select>
+    </label>
+  </div>
+  <p id="rec-status" class="ng-status" role="status" aria-live="polite"></p>
+  <div class="ng-progress" hidden><div id="rec-bar"></div></div>
+
+  <div id="result" hidden>
+    <div class="ng-score-grid">
+      <div class="ng-gauge-card">
+        <div class="ng-gauge" id="stage-gauge"><svg viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" class="track"/><path d="M20 110 A80 80 0 0 1 180 110" class="fill" id="gauge-fill"/></svg><strong id="stage-value">—</strong><span>Movement change index (0–3)</span></div>
+        <p id="stage-text" class="ng-muted"></p>
+      </div>
+      <div class="ng-bars" id="risk-bars"></div>
+      <div class="ng-watch" id="watch-card" aria-label="Smartwatch companion preview">
+        <div class="ng-watch-crown"></div>
+        <div class="ng-watch-screen">
+          <div class="ng-watch-head"><span>⌚ NEUROGAIT</span><b id="watch-time">LIVE</b></div>
+          <div class="ng-watch-ring" id="watch-ring"><strong id="watch-status">READY</strong><small id="watch-sub">On-Wrist Guard</small></div>
+          <div class="ng-watch-meta"><span id="watch-cadence">— spm</span><span id="watch-cv">CV —</span></div>
+          <div class="ng-watch-cta" id="watch-cta">Baseline Active</div>
+        </div>
+      </div>
+    </div>
+    <p id="source-badge" class="ng-badge"></p>
+    <details class="ng-details"><summary>12 gait biomarkers from this walk</summary><div class="table-scroll"><table id="bio-table"></table></div></details>
+    <div class="ng-actions"><button class="ng-btn" id="save">Save to my trend</button><span id="save-note" class="ng-muted"></span></div>
+  </div>
 </section>
-<section class="warning-section" aria-labelledby="case-title">
-<p class="eyebrow">02 / EXISTING DIAGNOSIS</p>
-<h2 id="case-title">What can foot-force signals separate?</h2>
-<p>PhysioNet recorded people already diagnosed with Parkinson’s and controls. We train on two protocols and test on the third. These are insole measurements, not smartphone or watch inputs.</p>
-<div class="warning-metrics" id="case-metrics" aria-live="polite">Loading measured results…</div>
-<div class="table-scroll"><table id="case-folds"></table></div>
-<p id="case-exclusions" class="warning-note"></p>
-<details open><summary>How well did the model recognize the lower recorded stages?</summary>
-<p>The stage is recorded by the source study and never given to the model. This table audits case detection by stage; it does not predict a stage. This dataset contains no stage‑1 cases or prediagnosis recordings.</p>
-<div class="table-scroll"><table id="stage-audit"></table></div>
-<p class="warning-note">Counts, case sensitivity and descriptive 95% Wilson intervals use held-out predictions with a 0.5 cutoff. These intervals do not capture uncertainty across new clinics. Motor stage is not time since diagnosis.</p></details>
-<a class="warning-link" href="https://physionet.org/content/gaitpdb/1.0.0/">PhysioNet dataset ↗</a> · <a class="warning-link" href="data/gait-case-control.json" download>↓ Download case-control benchmark</a>
+
+<section id="tracker" class="ng-card">
+  <p class="ng-eyebrow">STEP 2 · TRACK CHANGE OVER WEEKS</p>
+  <h2>My trend vs my own baseline</h2>
+  <p class="ng-muted">Your first 5 saved walks form your baseline (median and spread). Later walks are scored against <i>you</i>, not a population. A flag needs the change to persist across several sessions, so one bad day does not trigger it.</p>
+  <div class="ng-alert" id="alert-box" data-level="none"><strong id="alert-title">No trend yet</strong><span id="alert-text">Save at least 6 walks, or load the demo timeline.</span></div>
+  <div id="trend-chart" class="ng-chart"></div>
+  <div class="ng-actions">
+    <button class="ng-btn ghost" id="demo-trend">Load 16-week demo timeline (simulated)</button>
+    <button class="ng-btn ghost" id="export">⇩ Export for my doctor (CSV)</button>
+    <button class="ng-btn ghost danger" id="clear">Clear my data</button>
+  </div>
+  <div class="ng-stages">
+    <div data-s="0"><b>Stable</b><span>Within your usual range</span></div>
+    <div data-s="1"><b>Watch</b><span>Drift in 2 of the last 4 walks</span></div>
+    <div data-s="2"><b>Check-up advised</b><span>Persistent drift in 3 of the last 5</span></div>
+  </div>
 </section>
-<section class="warning-section future" aria-labelledby="future-title">
-<p class="eyebrow">03 / BEFORE A DIAGNOSIS</p>
-<h2 id="future-title">The long-term objective</h2>
-<p>A future phone or watch study would learn a person’s usual walking patterns, ignore poor-quality segments, and test whether persistent changes precede a clinician-recorded outcome. It must measure false alerts per person-month and lead time on a separately validated cohort. Parkinson’s and Alzheimer’s need separate outcomes and validation. This prototype does not give disease warnings.</p>
-<a class="warning-link" href="research/PROTOCOL.md">Study plan and reproducibility ↗</a>
+
+<section id="dualtask" class="ng-card">
+  <p class="ng-eyebrow">STEP 3 · COGNITIVE-MOTOR TEST</p>
+  <h2>Dual-task walk</h2>
+  <p class="ng-muted">Walk once normally, then again while counting backwards from 100 in sevens. Healthy walkers keep their rhythm; when attention and movement networks are strained, stride variability rises sharply. This "dual-task cost" is studied as a gait marker of mild cognitive impairment.</p>
+  <div class="ng-actions"><button class="ng-btn" id="dt-single">1 · Normal walk</button><button class="ng-btn" id="dt-dual">2 · Walk + count back by 7</button><button class="ng-btn ghost" id="dt-demo">Show cohort example</button></div>
+  <div id="dt-result" class="ng-metrics"></div>
+  <div id="dt-chart" class="ng-chart small"></div>
 </section>
-<footer>MOTIONLAB / PUBLIC DATA · RESEARCH BENCHMARKS</footer>
+
+<section id="evidence" class="ng-card">
+  <p class="ng-eyebrow">WHAT THE MODELS LEARNED · HELD-OUT RESULTS</p>
+  <h2>Evidence behind each signal</h2>
+  <div class="ng-tabs" role="tablist">
+    <button class="active" data-tab="ev-fog">Freeze warning</button><button data-tab="ev-pd">Parkinson's stages</button><button data-tab="ev-dt">Dual-task</button><button data-tab="ev-ndd">Multi-disease</button><button data-tab="ev-har">Activity</button>
+  </div>
+  <div class="ng-tab" id="ev-fog">
+    <p>Can the last 2 s of motion warn of a freezing-of-gait episode 0.5–2 s ahead? UCI Daphnet, 10 people with Parkinson's, each held out in turn. Thresholds are tuned only on training people with a budget of ≤1 false alert per minute.</p>
+    <label class="ng-select">Model <select id="fog-model"></select></label>
+    <div class="ng-metrics" id="fog-metrics">Loading…</div>
+    <div class="table-scroll"><table id="fog-table"></table></div>
+  </div>
+  <div class="ng-tab" id="ev-pd" hidden>
+    <p>PhysioNet GaitPDB: 93 diagnosed and 72 controls, 16-sensor insoles. The strict test trains on two hospitals' protocols and tests on the third. Stage is never a model input.</p>
+    <div class="ng-metrics" id="pd-metrics"></div>
+    <div class="table-scroll"><table id="pd-table"></table></div>
+    <h3>Detection by recorded stage (out-of-protocol, 0.5 cutoff)</h3>
+    <div class="table-scroll"><table id="stage-table"></table></div>
+  </div>
+  <div class="ng-tab" id="ev-dt" hidden>
+    <p>27 people walked normally and while doing serial-7 subtraction (GaitPDB "Ga" protocol). These participants have Parkinson's or are controls; <b>there are no Alzheimer's labels</b>. The dual-task cost is shown as a cognitive-motor marker, not an Alzheimer's test.</p>
+    <div class="ng-metrics" id="dt-metrics"></div>
+  </div>
+  <div class="ng-tab" id="ev-ndd" hidden>
+    <p>PhysioNet GaitNDD: stride-interval series from controls and people with Parkinson's, Huntington's and ALS. Stratified 5-fold, subject-held-out.</p>
+    <div class="ng-metrics" id="ndd-metrics"></div>
+    <div class="table-scroll"><table id="ndd-table"></table></div>
+  </div>
+  <div class="ng-tab" id="ev-har" hidden>
+    <p>Before any gait scoring, the app must know you are walking. UCI HAR: 9 held-out participants, 6 activities.</p>
+    <div class="table-scroll"><table id="har-table"></table></div>
+    <p class="ng-muted"><a href="./">Open the live activity monitor →</a></p>
+  </div>
+</section>
+
+<section class="ng-card ng-limits">
+  <h2>Limits we report openly</h2>
+  <ul>
+    <li>All clinical data come from people <b>already diagnosed</b>. True pre-diagnosis warning needs wearable recordings collected before diagnosis, with clinician-confirmed outcomes.</li>
+    <li>The Alzheimer's side is a cognitive-motor <b>proxy</b> (dual-task cost). No dataset here carries Alzheimer's labels.</li>
+    <li>The risk engine was trained on insole-derived features. Phone/watch features are approximations; stance and double-support are not observable from one phone and are filled with cohort medians.</li>
+    <li>The freeze-warning models still miss most events and raise false alerts on unseen people.</li>
+  </ul>
+</section>
+<footer class="ng-foot">NeuroGait · MotionLab research prototype · Data: UCI HAR, UCI Daphnet, PhysioNet GaitPDB &amp; GaitNDD (CC BY / ODC-By)</footer>
 </main>
 </body>
 </html>

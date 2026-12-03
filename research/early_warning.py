@@ -28,7 +28,7 @@ def transform(x):
     ps = abs(np.fft.rfft(z * HANN[:, None], axis=0)) ** 2
     bands = [ps[(freq >= lo) & (freq < hi)].sum(axis=0) for lo, hi in ((.5,3),(3,8),(8,16))]
     return np.r_[mag.mean(0), z.std(0), np.abs(np.diff(mag, axis=0)).mean(0),
-                 np.log1p(np.r_[*bands]), np.log((bands[1] + .01) / (bands[0] + .01)),
+                 np.log1p(np.concatenate(bands)), np.log((bands[1] + .01) / (bands[0] + .01)),
                  z[-len(z)//2:].std(0) - z[:len(z)//2].std(0)]
 
 def recording(a, name):
@@ -163,8 +163,7 @@ def main():
         p.error("duplicate Daphnet recording names")
     digest = None
     if opt.archive:
-        with opt.archive.open("rb") as archive:
-            digest = hashlib.file_digest(archive,"sha256").hexdigest()
+        digest = hashlib.sha256(opt.archive.read_bytes()).hexdigest()
     out = {"task":"Retrospective pre-onset warning of annotated freezing-of-gait events in people with Parkinson's",
            "dataset":"UCI Daphnet Freezing of Gait","source":ARCHIVE,
            "archive_sha256":digest,

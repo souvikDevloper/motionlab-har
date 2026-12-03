@@ -1,0 +1,109 @@
+{
+  "onnx_model": "models/neuro_gait_biomarker.onnx",
+  "size_kib": 2.1,
+  "max_abs_error": 2.384185791015625e-07,
+  "inputs": [
+    "cadence_hz",
+    "stride_cv",
+    "stride_iqr_ratio",
+    "step_cv",
+    "bilateral_asymmetry",
+    "pci_norm"
+  ],
+  "outputs": [
+    "pd_pattern",
+    "cognitive_load_pattern",
+    "stage_index"
+  ],
+  "training_walks": 165,
+  "cognitive_trials": 54,
+  "evaluation": {
+    "pd_cv5_auroc": 0.7232676224611709,
+    "pd_cv5_accuracy": 0.6787878787878788,
+    "pd_out_of_protocol_auroc": 0.6567122787812444,
+    "cognitive_load_cv5_auroc": 0.5445816186556927,
+    "cognitive_load_cv5_accuracy": 0.5555555555555556,
+    "stage_index_cv5_mae": 0.9061307865561861,
+    "stage_index_mean_by_recorded_stage": {
+      "0.0": 1.0204473986393876,
+      "2.0": 1.390558071569963,
+      "2.5": 1.6011251700775964,
+      "3.0": 2.0107008039951326
+    }
+  },
+  "healthy_reference": {
+    "median": [
+      0.9324464797973633,
+      0.05519253388047218,
+      0.02980872243642807,
+      0.06004306674003601,
+      0.023258905857801437,
+      0.05280756950378418
+    ],
+    "p90": [
+      0.9997506141662598,
+      0.11201714724302292,
+      0.041212618350982666,
+      0.0965067595243454,
+      0.049877919256687164,
+      0.10820771753787994
+    ]
+  },
+  "clinical_profiles": {
+    "healthy_baseline": [
+      0.93245,
+      0.05519,
+      0.02981,
+      0.06004,
+      0.02326,
+      0.05281
+    ],
+    "mild_stage_pd": [
+      0.9009,
+      0.06189,
+      0.03157,
+      0.06456,
+      0.04348,
+      0.06634
+    ],
+    "moderate_stage_pd": [
+      0.87196,
+      0.08743,
+      0.0616,
+      0.12416,
+      0.02715,
+      0.09933
+    ],
+    "cognitive_dualtask_mci_proxy": [
+      0.90909,
+      0.10194,
+      0.04683,
+      0.10485,
+      0.04,
+      0.09846
+    ]
+  },
+  "profile_outputs": {
+    "healthy_baseline": [
+      0.41,
+      0.416,
+      0.854
+    ],
+    "mild_stage_pd": [
+      0.647,
+      0.747,
+      1.335
+    ],
+    "moderate_stage_pd": [
+      0.936,
+      0.478,
+      2.575
+    ],
+    "cognitive_dualtask_mci_proxy": [
+      0.894,
+      0.452,
+      2.323
+    ]
+  },
+  "note": "Trained on insole-derived timing features from people already diagnosed and controls. Not validated on phone sensors or before diagnosis."
+}
